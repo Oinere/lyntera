@@ -1,0 +1,292 @@
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+  <meta charset="UTF-8" />  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />  
+  <title>Loyn Illust</title>  
+  <link rel="preconnect" href="https://fonts.googleapis.com">  
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">  
+  <style>  
+    * {  
+      margin: 0;  
+      padding: 0;  
+      box-sizing: border-box;  
+      scroll-behavior: smooth;  
+    }  
+    body {  
+      font-family: 'Poppins', sans-serif;  
+      background-color: #fafafa;  
+      color: #222;  
+    }  
+    header {  
+      height: 100vh;  
+      display: flex;  
+      flex-direction: column;  
+      justify-content: center;  
+      align-items: center;  
+      background-image: url('loyn/loynbackground.jpg');  
+      background-size: cover;  
+      background-position: center;  
+      text-align: center;  
+      padding: 2rem;  
+      color: #fff;  
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);  
+    }  
+    header h1 {  
+      font-size: 3rem;  
+      margin-bottom: 1rem;  
+    }  
+    header p {  
+      font-size: 1.2rem;  
+    }  
+    nav {  
+      position: fixed;  
+      top: 0;  
+      width: 100%;  
+      background: rgba(255, 255, 255, 0.8);  
+      backdrop-filter: blur(10px);  
+      padding: 1rem;  
+      text-align: center;  
+      z-index: 1000;  
+      display: flex;  
+      justify-content: space-between;  
+      align-items: center;  
+    }  
+    .nav-links {  
+      flex-grow: 1;  
+      text-align: center;  
+    }  
+    nav a {  
+      margin: 0 1rem;  
+      text-decoration: none;  
+      color: #333;  
+      font-weight: 600;  
+    }  
+    .language-selector {  
+      margin-right: 1rem;  
+    }  
+    select {  
+      padding: 0.4rem;  
+      border-radius: 5px;  
+      border: 1px solid #ccc;  
+      font-family: 'Poppins', sans-serif;  
+    }  
+    .gallery {  
+      display: grid;  
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));  
+      gap: 1rem;  
+      padding: 2rem;  
+    }  
+    .gallery img {  
+      width: 100%;  
+      display: block;  
+      border-radius: 10px;  
+      transition: transform 0.3s ease;  
+    }  
+    .gallery a:hover img {  
+      transform: scale(1.05);  
+    }  
+    section.series {  
+      padding: 4rem 2rem;  
+      background: #fff;  
+      text-align: center;  
+      opacity: 0;  
+      transform: translateY(50px);  
+      animation: fadeInUp 1s ease forwards;  
+    }  
+    section.series:nth-of-type(even) {  
+      background: #f4f4f4;  
+    }  
+    .series-images {  
+      display: flex;  
+      flex-wrap: wrap;  
+      justify-content: center;  
+      gap: 1rem;  
+      margin-top: 2rem;  
+    }  
+    .series-images img {  
+      max-width: 300px;  
+      width: 100%;  
+      border-radius: 10px;  
+    }  
+    footer {  
+      padding: 2rem;  
+      text-align: center;  
+      font-size: 0.9rem;  
+      color: #888;  
+    }  
+    .to-top {  
+      display: inline-block;  
+      margin-top: 2rem;  
+      background: #333;  
+      color: #fff;  
+      padding: 0.5rem 1rem;  
+      border-radius: 20px;  
+      text-decoration: none;  
+      font-size: 0.9rem;  
+      transition: background 0.3s;  
+    }  
+    .to-top:hover {  
+      background: #000;  
+    }  
+    @keyframes fadeInUp {  
+      to {  
+        opacity: 1;  
+        transform: translateY(0);  
+      }  
+    }  
+  </style>  
+</head>  
+<body>  
+  <nav>  
+    <div class="nav-links">  
+      <a href="#home" data-i18n="navHome">Home</a>  
+      <a href="#gallery" data-i18n="navGallery">Gallery</a>  
+      <a href="#contact" data-i18n="navContact">Contact</a>  
+    </div>  
+    <div class="language-selector">  
+      <select onchange="changeLanguage(this.value)">  
+        <option value="en">English</option>  
+        <option value="id">Indonesia</option>  
+        <option value="zh">中文</option>  
+        <option value="ja">日本語</option>  
+      </select>  
+    </div>  
+  </nav>  
+  <header id="home">  
+    <h1 data-i18n="headerTitle">Lyntera</h1>  
+    <p data-i18n="headerSubtitle">Digital Illustrator | Gallery</p>  
+  </header>  
+  <section id="gallery" class="gallery">  
+    <a href="#series1"><img src="loyn/loyn1.jpeg" alt="Series 1"></a>  
+    <a href="#series2"><img src="loyn/loyn2.jpeg" alt="Series 2"></a>  
+    <a href="#series3"><img src="loyn/loyn3.jpeg" alt="Series 3"></a>  
+    <a href="#series4"><img src="loyn/loyn4.jpeg" alt="Series 4"></a>  
+  </section>  
+  <!-- Art Series Sections (unchanged except link label) -->  
+  <section id="series1" class="series">  
+    <h2 data-i18n="series1Title">Art Series : Dreamscape</h2>  
+    <p data-i18n="series1Desc">An exploration of surreal dream worlds, filled with soft colors and floating shapes.</p>  
+    <div class="series-images">  
+      <img src="loyn/loyn1.jpeg" alt="Dreamscape 1">  
+      <img src="loyn/loyn1b.jpeg" alt="Dreamscape 2">  
+      <img src="loyn/loyn1c.jpeg" alt="Dreamscape 3">  
+    </div>  
+    <a class="to-top" href="#gallery" data-i18n="backToGallery">↑ Back to gallery</a>  
+  </section>  
+  <section id="series2" class="series">  
+    <h2 data-i18n="series2Title">Art Series : Urban Spirits</h2>  
+    <p data-i18n="series2Desc">Works themed around the city and spiritual characters hidden in the bustle of metropolitan life.</p>  
+    <div class="series-images">  
+      <img src="loyn/loyn2.jpeg" alt="Urban Spirits 1">  
+      <img src="loyn/loyn2b.jpeg" alt="Urban Spirits 2">  
+      <img src="loyn/loyn2c.jpeg" alt="Urban Spirits 3">  
+    </div>  
+    <a class="to-top" href="#gallery" data-i18n="backToGallery">↑ Back to gallery</a>  
+  </section>  
+  <section id="series3" class="series">  
+    <h2 data-i18n="series3Title">Art Series : Fragmented Memory</h2>  
+    <p data-i18n="series3Desc">An emotional series of illustrations about memories, trauma, and fragments of the past, presented in an experimental visual style.</p>  
+    <div class="series-images">  
+      <img src="loyn/loyn3.jpeg" alt="Fragmented Memory 1">  
+      <img src="loyn/loyn3b.jpeg" alt="Fragmented Memory 2">  
+      <img src="loyn/loyn3c.jpeg" alt="Fragmented Memory 3">  
+    </div>  
+    <a class="to-top" href="#gallery" data-i18n="backToGallery">↑ Back to gallery</a>  
+  </section>  
+  <section id="series4" class="series">  
+    <h2 data-i18n="series4Title">Art Series : Celestial Beings</h2>  
+    <p data-i18n="series4Desc">Illustrations of mythical beings from the stars, rendered in delicate detail and magical atmosphere.</p>  
+    <div class="series-images">  
+      <img src="loyn/loyn4.jpeg" alt="Celestial Beings 1">  
+      <img src="loyn/loyn4b.jpeg" alt="Celestial Beings 2">  
+      <img src="loyn/loyn4c.jpeg" alt="Celestial Beings 3">  
+    </div>  
+    <a class="to-top" href="#gallery" data-i18n="backToGallery">↑ Back to gallery</a>  
+  </section>  
+  <footer id="contact">  
+    <p data-i18n="contact">Contact me: ozloynn@email.com | Instagram: @loynillust</p>  
+  </footer>  
+  <script>  
+    const translations = {  
+      en: {  
+        navHome: "Home",  
+        navGallery: "Gallery",  
+        navContact: "Contact",  
+        headerTitle: "Lyntera",  
+        headerSubtitle: "Digital Illustrator | Gallery",  
+        contact: "Contact me: ozloynn@email.com | Instagram: @loynillust",  
+        backToGallery: "↑ Back to gallery",  
+        series1Title: "Art Series : Dreamscape",  
+        series1Desc: "An exploration of surreal dream worlds, filled with soft colors and floating shapes.",  
+        series2Title: "Art Series : Urban Spirits",  
+        series2Desc: "Works themed around the city and spiritual characters hidden in the bustle of metropolitan life.",  
+        series3Title: "Art Series : Fragmented Memory",  
+        series3Desc: "An emotional series of illustrations about memories, trauma, and fragments of the past, presented in an experimental visual style.",  
+        series4Title: "Art Series : Celestial Beings",  
+        series4Desc: "Illustrations of mythical beings from the stars, rendered in delicate detail and magical atmosphere."  
+      },  
+      id: {  
+        navHome: "Beranda",  
+        navGallery: "Galeri",  
+        navContact: "Kontak",  
+        headerTitle: "Lyntera",  
+        headerSubtitle: "Ilustrator Digital | Galeri",  
+        contact: "Hubungi saya: ozloynn@email.com | Instagram: @loynillust",  
+        backToGallery: "↑ Kembali ke galeri",  
+        series1Title: "Seri Seni : Dunia Mimpi",  
+        series1Desc: "Eksplorasi dunia mimpi yang surealis, penuh warna lembut dan bentuk melayang.",  
+        series2Title: "Seri Seni : Roh Kota",  
+        series2Desc: "Karya bertema kota dan karakter spiritual yang tersembunyi di tengah hiruk-pikuk metropolitan.",  
+        series3Title: "Seri Seni : Ingatan Terpecah",  
+        series3Desc: "Seri ilustrasi emosional tentang ingatan, trauma, dan potongan masa lalu dalam gaya visual eksperimental.",  
+        series4Title: "Seri Seni : Makhluk Langit",  
+        series4Desc: "Ilustrasi makhluk mitologis dari bintang, dengan detail halus dan suasana magis."  
+      },  
+      zh: {  
+        navHome: "主页",  
+        navGallery: "画廊",  
+        navContact: "联系",  
+        headerTitle: "Lyntera",  
+        headerSubtitle: "数字插画师 | 画廊",  
+        contact: "联系方式: ozloynn@email.com | Instagram: @loynillust",  
+        backToGallery: "↑ 返回画廊",  
+        series1Title: "艺术系列：梦境",  
+        series1Desc: "探索超现实的梦境世界，充满柔和的色彩和漂浮的形状。",  
+        series2Title: "艺术系列：城市之灵",  
+        series2Desc: "以城市为主题的作品，描绘隐藏在都市喧嚣中的灵性角色。",  
+        series3Title: "艺术系列：碎片记忆",  
+        series3Desc: "关于记忆、创伤和过去片段的情感插画系列，以实验视觉风格呈现。",  
+        series4Title: "艺术系列：星界生物",  
+        series4Desc: "描绘星辰中的神话生物，细腻且充满魔幻气息的插图。"  
+      },  
+      ja: {  
+        navHome: "ホーム",  
+        navGallery: "ギャラリー",  
+        navContact: "連絡先",  
+        headerTitle: "リンテラ",  
+        headerSubtitle: "デジタルイラストレーター | ギャラリー",  
+        contact: "お問い合わせ: ozloynn@email.com | Instagram: @loynillust",  
+        backToGallery: "↑ ギャラリーに戻る",  
+        series1Title: "アートシリーズ：夢の世界",  
+        series1Desc: "柔らかい色と浮遊する形で満たされた超現実的な夢の世界を探求。",  
+        series2Title: "アートシリーズ：都市の精霊",  
+        series2Desc: "都市の喧騒に隠れた霊的なキャラクターを描いた作品。",  
+        series3Title: "アートシリーズ：断片的な記憶",  
+        series3Desc: "記憶、トラウマ、過去の断片についての感情的なイラストシリーズ。",  
+        series4Title: "アートシリーズ：天体の存在",  
+        series4Desc: "星からの神話的な存在を繊細かつ魔法のように描いたイラスト。"  
+      }  
+    };  function changeLanguage(lang) {  
+  const elements = document.querySelectorAll('[data-i18n]');  
+  elements.forEach(el => {  
+    const key = el.getAttribute('data-i18n');  
+    if (translations[lang] && translations[lang][key]) {  
+      el.textContent = translations[lang][key];  
+    }  
+  });  
+}
+
+  </script>  
+</body>  
+</html>
